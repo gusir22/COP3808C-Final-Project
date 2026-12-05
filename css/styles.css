@@ -1,0 +1,46 @@
+/* Standardize my default values */
+:root {
+    --black: rgb(48, 66, 84);
+    --white: rgb(255, 248, 237);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+
+    color: var(--black);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*:focus {
+    /* remove *ugly* default focus outline */
+    outline: none;
+}
+
+body {
+    background-color: var(--white);
+    width: 100%;
+}
+
+main {
+    width: 100%;
+    padding-top: 65px;
+}
+
+h1, h2, h3, h4, h5 , h6,
+button {
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+h3, h4, h5 , h6 {
+    letter-spacing: 1px;
+}
+
+button {
+    box-shadow: 2px 2px 8px var(--black);
+    text-shadow: none;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+}
