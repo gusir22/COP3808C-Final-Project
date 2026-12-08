@@ -5,13 +5,14 @@
 
     --navbar-height: 65px;
 }
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 
     color: var(--black);
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Martel Sans', serif;
 }
 
 *:focus {
@@ -33,6 +34,7 @@ h1, h2, h3, h4, h5 , h6,
 button {
     text-transform: uppercase;
     font-weight: 900;
+    font-family: 'Mea Culpa', cursive;
 }
 
 h3, h4, h5 , h6 {
