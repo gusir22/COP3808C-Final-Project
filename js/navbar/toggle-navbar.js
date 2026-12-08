@@ -1,5 +1,6 @@
 const menuToggle = document.getElementById('menu-toggle');
 const navbar = document.getElementById('navbar');
+const navLinks = document.querySelectorAll('.navlink');
 
 function setMenuState(isOpen) {
     navbar.classList.toggle('is-open', isOpen);
@@ -26,3 +27,10 @@ document.addEventListener('click', (event) => {
         setMenuState(false);
     }
 })
+
+// close when clicking a navlink
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        setMenuState(false);
+    });
+});

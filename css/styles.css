@@ -21,6 +21,10 @@
     outline: none;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--white);
     width: 100%;
@@ -48,6 +52,12 @@ button {
     font-weight: 500;
     border: none;
     border-radius: 6px;
+}
+
+section {
+    /* Add space at the top of each section to 
+    account for the fixed header */
+    scroll-margin-top: var(--navbar-height);
 }
 
 /* THESE STYLE RULES ARE HERE
