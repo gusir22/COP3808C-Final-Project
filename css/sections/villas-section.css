@@ -1,17 +1,281 @@
 @scope (.villas-section) {
     :scope {
-        background-color: grey;
-
         width: 100%;
-        height: 50vh;
+        height: fit-content;
+
+        padding-block: 2rem;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    & .section-title {
+        font-size: 24px;
+        line-height: 26px;
+        font-weight: 400;
+        color: var(--dark-purple);
+        margin-bottom: 2rem;
+    }
+
+    & .villas-container {
+        width: 100%;
+        height: fit-content;
+
+        padding-inline: 2rem;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        & .villa-card {
+            width: 100%;
+            height: fit-content;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            &:last-child {
+                margin-bottom: 2rem;
+            }
+
+            & .card-img {
+                flex: 1;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 3/4;
+                max-height: 350px;
+                object-fit: cover;
+                object-position: bottom;
+
+                border-radius: 47% 47% 0 0;
+                margin-bottom: 1rem;
+            }
+
+            & .card-title {
+                font-size: 26px;
+                line-height: 28px;
+                font-weight: 800;
+                color: var(--dark-purple);
+                font-family: var(--regular-font);
+                margin: 0;
+            }
+
+            & .card-subtitle {
+                font-size: 16px;
+                line-height: 18px;
+                font-weight: 800;
+                color: var(--dark-purple);
+                font-family: var(--regular-font);
+                margin: 0 0 0.5rem;
+            }
+
+            & .guest-count,
+            & .bed-description {
+                font-size: 14px;
+                line-height: 16px;
+                font-weight: 200;
+                color: var(--dark-purple);
+                font-family: var(--regular-font);
+                margin: 0;
+            }
+        }
+    }
+
+    & .showcase-villa {
+        width: 100%;
+        height: fit-content;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        & .text-content {
+            width: 100%;
+            height: fit-content;
+
+            padding-inline: 1rem;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+
+            & .showcase-title {
+                font-size: 42px;
+                line-height: 44px;
+                font-weight: 500;
+                color: var(--maroon);
+                margin-bottom: 0.5rem;
+
+                &::after {
+                    content: '————';
+                    display: block;
+                    width: 100%;
+                    text-align: center;
+                    color: var(--black);
+                }
+            }
+
+            & .showcase-description {
+                font-size: 16px;
+                line-height: 18px;
+                color: var(--maroon);
+                text-align: center;
+                margin-bottom: 1rem;
+            }
+
+        }
+        
+        & .showcase-img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            object-position: bottom;
+            padding-inline: 1rem;
+        }
+
+        & .additional-images {
+            width: 100%;
+            height: fit-content;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            background-color: var(--light-purple);
+
+            & .additional-img-container-1,
+            & .additional-img-container-2 {
+                width: 100%;
+                height: fit-content;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+
+                padding: 1rem;
+
+                & .additional-img {
+                    width: 100%;
+                    height: auto;
+                    max-height: 300px;
+                    object-fit: cover;
+                    object-position: bottom;
+                }
+
+                & .additional-img-caption {
+                    font-size: 16px;
+                    line-height: 18px;
+                    font-weight: 600;
+                    color: var(--white);
+                    text-align: center;
+                }
+            }
+        }
     }
 
     /*********************************************************************************
     *   TABLET BREAKPOINT
     *********************************************************************************/
     @media screen and (min-width: 375.05px) {
-        :scope {
-            background-color: green;
+        & .section-title {
+            font-size: 30px;
+            line-height: 32px;
+        }
+
+        & .villas-container {
+            padding-inline: 3rem;
+            gap: 3rem;
+
+            & .villa-card {
+                &:last-child {
+                    margin-bottom: 2rem;
+                }
+
+                & .card-img {
+                    width: 80%;
+                }
+
+                & .card-title {
+                    font-size: 28px;
+                    line-height: 30px;
+                }
+
+                & .card-subtitle {
+                    font-size: 18px;
+                    line-height: 20px;
+                }
+
+                & .guest-count,
+                & .bed-description {
+                    font-size: 16px;
+                    line-height: 18px;
+                }
+            }
+        }
+
+        & .showcase-villa {
+            width: 100%;
+            height: fit-content;
+
+            & .text-content {
+                width: 100%;
+                height: fit-content;
+
+                padding-inline: 1rem;
+                gap: 1rem;
+
+                & .showcase-title {
+                    font-size: 46px;
+                    line-height: 48px;
+                    margin-bottom: 1.5rem;
+                }
+
+                & .showcase-description {
+                    font-size: 18px;
+                    line-height: 20px;
+                }
+
+            }
+            
+            & .showcase-img {
+                max-height: 500px;
+            }
+
+            & .additional-images {
+                width: 100%;
+                height: fit-content;
+                gap: 3rem;
+
+                & .additional-img-container-1,
+                & .additional-img-container-2 {
+                    gap: 3rem;
+
+                    padding: 1rem;
+
+                    & .additional-img {
+                        max-height: 400px;
+                    }
+
+                    & .additional-img-caption {
+                        font-size: 18px;
+                        line-height: 20px;
+                    }
+                }
+            }
         }
     }
 
@@ -19,8 +283,91 @@
     *   SMALL LAPTOP BREAKPOINT
     *********************************************************************************/
     @media screen and (min-width: 480.05px) {
-        :scope {
-            background-color: blue;
+        & .section-title {
+            font-size: 40px;
+            line-height: 42px;
+        }
+
+        & .villas-container {
+            gap: 2rem;
+
+            & .villa-card {
+                &:last-child {
+                    margin-bottom: 3rem;
+                }
+
+                & .card-img {
+                    width: 50%;
+                }
+
+                & .card-title {
+                    font-size: 24px;
+                    line-height: 26px;
+                }
+
+                & .card-subtitle {
+                    font-size: 18px;
+                    line-height: 20px;
+                }
+
+                & .guest-count,
+                & .bed-description {
+                    font-size: 16px;
+                    line-height: 18px;
+                }
+            }
+        }
+
+        & .showcase-villa {
+            width: 100%;
+            height: fit-content;
+
+            & .text-content {
+                width: 100%;
+                height: fit-content;
+
+                padding-inline: 1rem;
+                gap: 1rem;
+
+                & .showcase-title {
+                    font-size: 50px;
+                    line-height: 52px;
+                }
+
+                & .showcase-description {
+                    font-size: 20px;
+                    line-height: 22px;
+                    max-width: 500px;
+                }
+
+            }
+            
+            & .showcase-img {
+                max-height: 650px;
+                padding-inline: 2rem;
+            }
+
+            & .additional-images {
+                width: 100%;
+                height: fit-content;
+                gap: 3rem;
+
+                & .additional-img-container-1,
+                & .additional-img-container-2 {
+                    gap: 3rem;
+
+                    padding: 2rem 5rem;
+
+                    & .additional-img {
+                        max-height: 450px;
+                    }
+
+                    & .additional-img-caption {
+                        font-size: 18px;
+                        line-height: 20px;
+                    }
+                }
+            }
         }
     }
 
@@ -28,8 +375,93 @@
     *   DESKTOP BREAKPOINT
     *********************************************************************************/
     @media screen and (min-width: 768.05px) {
-        :scope {
-            background-color: green;
+        & .section-title {
+            font-size: 50px;
+            line-height: 52px;
+        }
+
+        & .villas-container {
+            & .villa-card {
+                width: 80%;
+                max-width: 700px;
+
+                &:last-child {
+                    margin-bottom: 3.5rem;
+                }
+
+                & .card-img {
+                    width: 50%;
+                }
+
+                & .card-title {
+                    font-size: 22px;
+                    line-height: 24px;
+                }
+
+                & .card-subtitle {
+                    font-size: 16px;
+                    line-height: 18px;
+                }
+
+                & .guest-count,
+                & .bed-description {
+                    font-size: 14px;
+                    line-height: 16px;
+                }
+            }
+        }
+
+        & .showcase-villa {
+            width: 100%;
+            height: fit-content;
+
+            & .text-content {
+                width: 100%;
+                height: fit-content;
+
+                padding-inline: 1rem;
+                gap: 1rem;
+
+                & .showcase-title {
+                    font-size: 56px;
+                    line-height: 58px;
+                }
+
+                & .showcase-description {
+                    font-size: 22px;
+                    line-height: 24px;
+                    max-width: 600px;
+                }
+
+            }
+            
+            & .showcase-img {
+                max-height: 650px;
+                padding-inline: 2rem;
+                max-width: 700px;
+            }
+
+            & .additional-images {
+                width: 100%;
+                height: fit-content;
+
+                & .additional-img-container-1,
+                & .additional-img-container-2 {
+                    padding: 1.5rem 5rem;
+
+                    & .additional-img {
+                        max-height: 550px;
+                        max-width: 700px;
+                        padding-inline: 2rem;
+                    }
+
+                    & .additional-img-caption {
+                        font-size: 22px;
+                        line-height: 24px;
+                        max-width: 600px;
+                    }
+                }
+            }
         }
     }
 
@@ -37,8 +469,101 @@
     *   LARGE DESKTOP BREAKPOINT
     *********************************************************************************/
     @media screen and (min-width: 1024.05px) {
-        :scope {
-            background-color: purple;
+        & .section-title {
+            font-size: 58px;
+            line-height: 60px;
+        }
+
+        & .villas-container {
+            width: 100%;
+            max-width: 1400px;
+            height: fit-content;
+
+            padding-inline: 4rem;
+
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 5rem;
+
+            & .villa-card {
+                flex: auto;
+
+                & .card-img {
+                    width: 80%;
+                }
+
+                & .card-title {
+                    font-size: 20px;
+                    line-height: 22px;
+                }
+
+                & .card-subtitle {
+                    font-size: 12px;
+                    line-height: 14px;
+                }
+
+                & .guest-count,
+                & .bed-description {
+                    font-size: 12px;
+                    line-height: 14px;
+                }
+            }
+        }
+
+        & .showcase-villa {
+            width: 100%;
+            height: fit-content;
+
+            flex-direction: row;
+            flex-wrap: wrap;
+
+            padding-inline: 0;
+
+            & .text-content {
+                flex: 0 0 50%;
+                height: fit-content;
+                max-width: 600px;
+
+                padding-inline: 1rem;
+
+                gap: 0;
+            }
+            
+            & .showcase-img {
+                flex: 0 0 50%;
+                max-height: 650px;
+                width: 100%;
+                max-width: 600px;
+                padding-inline: 0;
+            }
+
+            & .additional-images {
+                flex: 100%;
+
+                flex-direction: row;
+                gap: 0;
+                height: fit-content;
+
+                & .additional-img-container-1,
+                & .additional-img-container-2 {
+                    gap: 4rem;
+
+                    padding: 2.5rem 2rem;
+
+                    & .additional-img {
+                        max-width: 600px;
+                        padding-inline: 0;
+                    }
+
+                    & .additional-img-caption {
+                        font-size: 18px;
+                        line-height: 20px;
+                        max-width: 500px;
+                    }
+                }
+            }
         }
     }
 }
