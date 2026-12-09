@@ -13,7 +13,7 @@
     padding: 0;
 
     color: var(--black);
-    font-family: 'Martel Sans', serif;
+    font-family: var(--regular-font);
 }
 
 *:focus {
@@ -39,7 +39,7 @@ h1, h2, h3, h4, h5 , h6,
 button {
     text-transform: uppercase;
     font-weight: 900;
-    font-family: 'Mea Culpa', cursive;
+    font-family: var(--fancy-font);
 }
 
 h3, h4, h5 , h6 {

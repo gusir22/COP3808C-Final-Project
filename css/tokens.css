@@ -1,6 +1,11 @@
 :root { 
-    --black: rgb(48, 66, 84);
-    --white: rgb(255, 248, 237);
+    --black: oklch(37.154% 0.03879 248.94);
+    --white: oklch(98.156% 0.01623 79.28);
+    --dark-purple: oklch(39.024% 0.11152 328.781);
+    --light-purple: oklch(69.473% 0.09014 327.108);
     
     --navbar-height: 65px;
+
+    --fancy-font: 'Rouge Script', cursive;
+    --regular-font: 'Martel Sans', serif;
 }
