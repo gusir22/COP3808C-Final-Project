@@ -1,9 +1,78 @@
 @scope (.testimonials-section) {
     :scope {
-        background-color: indigo;
+        background-color: var(--dark-purple);
 
         width: 100%;
-        height: 50vh;
+        height: fit-content;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        padding-block: 2rem 3rem;
+    }
+
+    & .section-title {
+        font-size: 32px;
+        line-height: 34px;
+        font-weight: 400;
+        color: var(--white);
+        text-align: center;
+        padding-inline: 2rem;
+    }
+
+    & .testimonials-container {
+        width: 100%;
+        padding: 1rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+
+        & .testimonial-card {
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            justify-content: center;
+            gap: 1rem;
+
+            &::before {
+                content: '';
+                display: block;
+                height: 1px;
+                width: 55%;
+                background-color: var(--white);
+            }
+            
+            & .testimonial {
+                &::before,
+                &::after {
+                    content: '"';
+                    color: var(--light-purple);
+                    font-style: italic;
+                    font-size: 16px;
+                    line-height: 18px;
+                    font-weight: 800;
+                }
+                font-size: 16px;
+                line-height: 18px;
+                font-weight: 400;
+                color: var(--white);
+            }
+            
+            & .testimonial-author {
+                font-size: 40px;
+                line-height: 42px;
+                font-weight: 600;
+                color: var(--white);
+                font-family: var(--fancy-font);
+            }        
+        }
     }
 
     /*********************************************************************************
@@ -11,7 +80,39 @@
     *********************************************************************************/
     @media screen and (min-width: 375.05px) {
         :scope {
-            background-color: green;
+            gap: 4rem;
+            padding: 2rem 2rem 3rem;
+        }
+
+        & .section-title {
+            font-size: 38px;
+            line-height: 40px;
+            padding-inline: 2rem;
+        }
+
+        & .testimonials-container {
+            gap: 3rem;
+
+            & .testimonial-card {
+                gap: 1.5rem;
+
+                & .testimonial {
+                    &::before,
+                    &::after {
+                        font-size: 20px;
+                        line-height: 22px;
+
+                    }
+
+                    font-size: 20px;
+                    line-height: 22px;
+                }
+                
+                & .testimonial-author {
+                    font-size: 44px;
+                    line-height: 46px;
+                }        
+            }
         }
     }
 
@@ -20,7 +121,40 @@
     *********************************************************************************/
     @media screen and (min-width: 480.05px) {
         :scope {
-            background-color: blue;
+            gap: 5rem;
+            padding: 4rem 2rem;
+        }
+
+        & .section-title {
+            font-size: 46px;
+            line-height: 48px;
+            max-width: 70%;
+        }
+
+        & .testimonials-container {
+            gap: 4rem;
+
+            & .testimonial-card {
+                gap: 2rem;
+                max-width: 70%;
+
+                & .testimonial {
+                    &::before,
+                    &::after {
+                        font-size: 24px;
+                        line-height: 26px;
+
+                    }
+
+                    font-size: 24px;
+                    line-height: 26px;
+                }
+                
+                & .testimonial-author {
+                    font-size: 48px;
+                    line-height: 50px;
+                }        
+            }
         }
     }
 
@@ -29,7 +163,40 @@
     *********************************************************************************/
     @media screen and (min-width: 768.05px) {
         :scope {
-            background-color: green;
+            gap: 5.5rem;
+            padding: 4rem 2rem;
+        }
+
+        & .section-title {
+            font-size: 48px;
+            line-height: 50px;
+            max-width: 50%;
+        }
+
+        & .testimonials-container {
+            gap: 5rem;
+
+            & .testimonial-card {
+                gap: 2.5rem;
+                max-width: 50%;
+
+                & .testimonial {
+                    &::before,
+                    &::after {
+                        font-size: 20px;
+                        line-height: 22px;
+
+                    }
+
+                    font-size: 20px;
+                    line-height: 22px;
+                }
+                
+                & .testimonial-author {
+                    font-size: 44px;
+                    line-height: 46px;
+                }        
+            }
         }
     }
 
@@ -38,7 +205,52 @@
     *********************************************************************************/
     @media screen and (min-width: 1024.05px) {
         :scope {
-            background-color: purple;
+            gap: 5.5rem;
+            padding: 6rem 2rem;
+        }
+
+        & .section-title {
+            font-size: 52px;
+            line-height: 54px;
+            max-width: 30%;
+        }
+
+        & .testimonials-container {
+            flex-direction: row;
+            align-items: stretch;
+            gap: 2.5rem;
+            
+            max-width: 75%;
+
+            & .testimonial-card {
+                flex: 0 1 auto;
+                justify-content: start;
+                gap: 0;
+                max-width: 50%;
+
+                &::before {
+                    margin-bottom: 1.5rem;
+                }
+
+                & .testimonial {
+                    &::before,
+                    &::after {
+                        font-size: 18px;
+                        line-height: 20px;
+
+                    }
+
+                    font-size: 18px;
+                    line-height: 20px;
+                    padding-bottom: 1rem;
+                }
+                
+                & .testimonial-author {
+                    margin-top: auto;
+                    font-size: 42px;
+                    line-height: 44px;
+                }        
+            }
         }
     }
 }
