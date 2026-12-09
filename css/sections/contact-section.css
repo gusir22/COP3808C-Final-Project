@@ -1,9 +1,130 @@
 @scope (.contact-section) {
     :scope {
-        background-color: beige;
+        /* Prevent the adjustment of the background video
+        to show horizontally past the viewport width */
+        overflow: hidden;
 
         width: 100%;
-        height: 50vh;
+        height: fit-content;
+        min-height: 100vh;
+
+        position: relative;
+    }
+
+    & .section-bkg {
+        position: absolute;
+        z-index: 1;
+        
+        inset: 0;
+        width: 110%;
+        height: 110%;
+        transform: none;
+        object-fit: cover;
+    }
+
+    & .section-content {
+        position: relative;
+        z-index: 2;
+
+        width: 100%;
+        height: fit-content;
+        padding: 2rem 1.5rem 3rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        gap: 4rem;
+
+
+        & .section-header {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            justify-content: center;
+            gap: 0.5rem;
+
+            & .title-prefix {
+                font-family: serif;
+                font-size: 20px;
+                line-height: 22px;
+                font-weight: 400;
+                color: var(--white);
+
+                &::after {
+                    content: "";
+                    display: inline-block;
+                    width: 40px;
+                    height: 1px;
+                    background-color: var(--white);
+                    margin-left: 0.5rem;
+                    vertical-align: middle;
+                }
+            }
+
+            & .section-title {
+                font-size: 30px;
+                line-height: 32px;
+                font-weight: 500;
+                color: var(--white);
+            }
+        }
+
+        & .contact-info-container {
+            margin-top: 20%;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            justify-content: center;
+            gap: 2rem;
+
+            & .direct-contact-info {
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                justify-content: center;
+                gap: 0.5rem;
+
+                & .contact-title {
+                    font-size: 28px;
+                    line-height: 30px;
+                    font-weight: 400;
+                    color: var(--white);
+                }
+
+                & .direct-phone,
+                & .direct-email {
+                    font-size: 20px;
+                    line-height: 22px;
+                    color: var(--white);
+                }
+            }
+
+            & .social-media-container {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: start;
+                gap: 1rem;
+
+                margin-top: 60%;
+
+
+                & .social-media-icon {
+                    width: 40px;
+                    height: 40px;
+                }
+            }
+
+            & .company-title {
+                font-size: 60px;
+                line-height: 62px;
+                color: var(--white);
+                font-weight: 500;
+                font-family: var(--fancy-font);
+                max-width: 50%;
+            }
+        }
     }
 
     /*********************************************************************************
@@ -11,7 +132,67 @@
     *********************************************************************************/
     @media screen and (min-width: 375.05px) {
         :scope {
-            background-color: green;
+            min-height: 0;
+            max-height: 90vh;
+        }
+
+        & .section-content {
+            padding: 2rem 1.5rem 3rem;
+
+            gap: 3rem;
+
+
+            & .section-header {
+                gap: 0.5rem;
+
+                & .title-prefix {
+                    font-size: 20px;
+                    line-height: 22px;
+                }
+
+                & .section-title {
+                    font-size: 30px;
+                    line-height: 32px;
+                }
+            }
+
+            & .contact-info-container {
+                margin-top: 10%;
+                padding-inline: 2rem;
+                gap: 2rem;
+
+                & .direct-contact-info {
+                    gap: 1rem;
+
+                    & .contact-title {
+                        font-size: 30px;
+                        line-height: 32px;
+                    }
+
+                    & .direct-phone,
+                    & .direct-email {
+                        font-size: 22px;
+                        line-height: 24px;
+                    }
+                }
+
+                & .social-media-container {
+                    gap: 1rem;
+
+                    margin-top: 30%;
+
+                    & .social-media-icon {
+                        width: 35px;
+                        height: 35px;
+                    }
+                }
+
+                & .company-title {
+                    font-size: 66px;
+                    line-height: 68px;
+                    max-width: 55%;
+                }
+            }
         }
     }
 
@@ -20,7 +201,77 @@
     *********************************************************************************/
     @media screen and (min-width: 480.05px) {
         :scope {
-            background-color: blue;
+            min-height: 0;
+            height: fit-content;
+        }
+
+        & .section-content {
+            padding: 2rem 1.5rem 3rem;
+
+            gap: 4rem;
+
+
+            & .section-header {
+                gap: 1rem;
+
+                & .title-prefix {
+                    font-size: 32px;
+                    line-height: 34px;
+                }
+
+                & .section-title {
+                    font-size: 46px;
+                    line-height: 48px;
+                }
+            }
+
+            & .contact-info-container {
+                margin-top: 15%;
+                padding-inline: 2rem;
+                width: 100%;
+
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: stretch;
+                gap: 4rem 1rem;
+
+                & .direct-contact-info {
+                    flex: 0 0 100%;
+                    gap: 1rem;
+
+                    & .contact-title {
+                        font-size: 30px;
+                        line-height: 32px;
+                    }
+
+                    & .direct-phone,
+                    & .direct-email {
+                        font-size: 22px;
+                        line-height: 24px;
+                    }
+                }
+
+                & .social-media-container {
+                    flex: 1 1 calc(50% - 0.5rem);
+                    gap: 1rem;
+
+                    margin-top: 0;
+
+                    & .social-media-icon {
+                        width: 35px;
+                        height: 35px;
+                    }
+                }
+
+                & .company-title {
+                    flex: 1 1 calc(50% - 0.5rem);
+                    font-size: 70px;
+                    line-height: 72px;
+                    max-width: none;
+                    text-align: center;
+                }
+            }
         }
     }
 
@@ -28,8 +279,60 @@
     *   DESKTOP BREAKPOINT
     *********************************************************************************/
     @media screen and (min-width: 768.05px) {
-        :scope {
-            background-color: green;
+        & .section-bkg {
+            /* Adjust the background image to cover the entire section */
+            width: 150%;
+            height: 150%;
+        }
+
+        & .section-content {
+            padding: 4rem 1.5rem;
+
+            align-items: center;
+            gap: 4rem;
+
+
+            & .section-header {
+                gap: 1rem;
+                width: 100%;
+
+                & .title-prefix {
+                    font-size: 46px;
+                    line-height: 48px;
+                }
+
+                & .section-title {
+                    font-size: 64px;
+                    line-height: 66px;
+                }
+            }
+
+            & .contact-info-container {
+                margin-top: 10%;
+                padding-inline: 2rem;
+                width: 65%;
+                gap: 2rem 1rem;
+
+                & .direct-contact-info {
+                    flex: 0 0 100%;
+                    gap: 1rem;
+
+                    & .contact-title {
+                        font-size: 30px;
+                        line-height: 32px;
+                    }
+
+                    & .direct-phone,
+                    & .direct-email {
+                        font-size: 22px;
+                        line-height: 24px;
+                    }
+                }
+
+                & .social-media-container {
+                    align-items: end;
+                }
+            }
         }
     }
 
@@ -37,8 +340,20 @@
     *   LARGE DESKTOP BREAKPOINT
     *********************************************************************************/
     @media screen and (min-width: 1024.05px) {
-        :scope {
-            background-color: purple;
+        & .section-content {
+            max-width: 60%;
+            margin-inline: auto;
+
+            & .contact-info-container {
+                justify-content: space-between;
+                width: 100%;
+
+                & .company-title {
+                    font-size: 80px;
+                    line-height: 82px;
+                    max-width: 200px;
+                }
+            }
         }
     }
 }
