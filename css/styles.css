@@ -59,18 +59,3 @@ section {
     account for the fixed header */
     scroll-margin-top: var(--navbar-height);
 }
-
-/* THESE STYLE RULES ARE HERE
-TO ENSURE THE SECTIONS, IMAGES,
-AND VIDEOS NOT STYLED YET STOP
-STRETCHING THE VIEWPORT WITH 
-WHEN IN SMALLER SCREENS.
-
-IMPORTANT!! DELETE THESE RULES
-WHEN YOU FINISH STYLING THE 
-SECTIONS.
-*/
-img, video {
-    width: 50px;
-    height: 50px;
-}
